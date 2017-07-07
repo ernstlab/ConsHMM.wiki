@@ -2,9 +2,9 @@
 ConsHMM parses data from Multiple Sequence Alignment (MAF) files into a format suitable for ChromHMM to learn a conservation state model.
 
 ## Step 1: Extracting sequence information MAF files
-MAF files are somewhat bulky in nature and contain a lot more information than required for the purpose of ConsHMM. parseMAF.py takes in a MAF file, and extracts just the sequence information into a csv file. The MAF files must encode an N-way multiple sequence alignment between a reference species s, and N-1 other species.
+MAF files are somewhat bulky in nature and contain a lot more information than required for the purpose of ConsHMM. `parseMAF.py` takes in a MAF file, and extracts just the sequence information into a csv file. The MAF files must encode an N-way multiple sequence alignment between a reference species s, and N-1 other species.
 
-To perform this step on the MAF files encoding the 100-way multiple sequence alignment from UCSC, download the chr*.maf files from http://hgdownload.soe.ucsc.edu/goldenPath/hg19/multiz100way/. To parse any chromosome, replace chr22 in the following command with the chromosome of choice:
+To perform this step on the MAF files encoding the 100-way multiple sequence alignment from UCSC, download the `chr*.maf` files from http://hgdownload.soe.ucsc.edu/goldenPath/hg19/multiz100way/. To parse any chromosome, replace chr22 in the following command with the chromosome of choice:
 `python parseMAF.py chr22.maf UCSC_100_way_species_names chr22_maf_sequence.csv chr22 hg19`
 
 ## Step 2: Transforming sequence information files to binary files for ChromHMM
