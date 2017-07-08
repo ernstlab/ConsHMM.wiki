@@ -5,7 +5,8 @@ ConsHMM parses data from Multiple Sequence Alignment (MAF) files into a format s
 MAF files are somewhat bulky in nature and contain a lot more information than required for the purpose of ConsHMM. `parseMAF.py` takes in a MAF file, and extracts just the sequence information into a csv file. The MAF files must encode an N-way multiple sequence alignment between a reference species s, and N-1 other species.
 
 To perform this step on the MAF files encoding the 100-way multiple sequence alignment from UCSC, download the `chr*.maf` files from http://hgdownload.soe.ucsc.edu/goldenPath/hg19/multiz100way/. To parse any chromosome, replace chr22 in the following command with the chromosome of choice and hg19 with the genome name of the reference species s in the alignment:
-    python parseMAF.py chr22.maf UCSC_100_way_species_names.txt chr22_maf_sequence.csv chr22 hg19
+
+`python parseMAF.py chr22.maf UCSC_100_way_species_names.txt chr22_maf_sequence.csv chr22 hg19`
 
 The `UCSC_100_way_species_names.txt` is provided in this repository and contains the names of all the species in the 100-way alignment. You will need to generate a similar file for another multiple sequence alignment.
 
