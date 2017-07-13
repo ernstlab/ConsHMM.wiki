@@ -37,7 +37,7 @@ To then paste the segmentations back together use
 
 You can then further merge all the chromosomes together into one segmentation file through some basic Unix commands such as:
     
-    for i in {1..22}
+    for i in {1..22} {X,Y}
     do
     zcat chr${i}/chr${i}_segmentation.bed >> GW_segmentation.bed
     done
