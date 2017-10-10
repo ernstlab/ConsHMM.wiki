@@ -14,7 +14,7 @@ The `speciesUCSC100way.txt` is provided in this repository and contains the name
 ChromHMM requires files to be in the binary format explained in the [ChromHMM Manual](http://compbio.mit.edu/ChromHMM/ChromHMM_manual.pdf). Because the conservation states are learned at base-wise resolution but genomes are too big, we will sample the genome for training data in the following step. binarizeAlignment.py converts the _maf_sequence.csv.gz files into the required format for ChromHMM and also splits these files up into chunks of a desired size. In the following example we binarize and split chr22 into 200kb chunks.
     
 
-    python binarizeAlignment.py chr22_maf_sequence.csv.gz binaryFeatures chr22 200000 hg19.chrom.sizes
+    python binarizeAlignment.py chr22_maf_sequence.csv.gz binaryFeatures chr22 200000 hg19.chrom.sizes hg19
  
 
 If learning a model for the entire genome, you should perform the same operation on all chromosomes with the same chunk size.
