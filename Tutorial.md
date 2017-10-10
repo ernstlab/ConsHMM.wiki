@@ -8,7 +8,11 @@ To perform this step on the MAF files encoding the 100-way multiple sequence ali
 
     python parseMAF.py chr22.maf.gz speciesUCSC100way.txt chr22_maf_sequence.csv.gz chr22 hg19 hg19.chrom.sizes
 
-The `speciesUCSC100way.txt` is provided in this repository and contains the names of all the species in the 100-way alignment. The hg19 chromosome sizes were downloaded from [here](https://genome.ucsc.edu/goldenpath/help/hg19.chrom.sizes). You will need to provide analogous files for another multiple sequence alignment. The order of the species in the spcies file is not important. Due to the output file being quite large, `parseMAF.py` outputs directly into `.gz` format.
+The `speciesUCSC100way.txt` is provided in this repository and contains the names of all the species in the 100-way alignment. The hg19 chromosome sizes were downloaded from [here](https://genome.ucsc.edu/goldenpath/help/hg19.chrom.sizes). You will need to provide analogous files for another multiple sequence alignment. The order of the species in the spcies file is not important. Due to the output file being quite large, `parseMAF.py` outputs directly into `.gz` format. Many alignments will be accompanied by a `.nh` file that contains the underlying phylogenetic tree. `extractSpeciesNames.py` can be used to parse one of these files into a list of species using a command such as below:
+
+    python extractSpeciesNames.py hg19.100way.nh speciesUCSC100way.txt
+
+However, the formatting and species naming in these .nh files is not well standardized, so you will want to check this output manually and make sure it contains the correct number and names of species.
 
 ## Step 2: Transforming sequence information files to binary files for ChromHMM
 ChromHMM requires files to be in the binary format explained in the [ChromHMM Manual](http://compbio.mit.edu/ChromHMM/ChromHMM_manual.pdf). Because the conservation states are learned at base-wise resolution but genomes are too big, we will sample the genome for training data in the following step. binarizeAlignment.py converts the _maf_sequence.csv.gz files into the required format for ChromHMM and also splits these files up into chunks of a desired size. In the following example we binarize and split chr22 into 200kb chunks.
