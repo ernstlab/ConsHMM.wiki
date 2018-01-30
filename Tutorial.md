@@ -33,16 +33,16 @@ Once you have split up the alignment into binarized segments you can run ChromHM
 
     java -jar ChromHMM/ChromHMM.jar LearnModel -b 1 -nobed -n 150 -d -1 -lowmem -p 12 Binarized_Segments hg19_100states 100 hg19
 
-For the ConsHMM paper this step took approximately a week, and was run with 12 cores (`-p 12`) and 4GB of RAM on each core. For the hg19 Multiz 100-way alignment, the model file obtained after training is available [here](https://ernst.cass.idre.ucla.edu/public/ConsHMM/Models/hg19_multiz100way/model_100.txt).
+For the ConsHMM paper this step took approximately a week, and was run with 12 cores (`-p 12`) and 4GB of RAM on each core. For the hg19 Multiz 100-way alignment, the model, transitions and emisisons files obtained after training is available [here](https://ernst.cass.idre.ucla.edu/public/ConsHMM/Models/hg19_multiz100way).
 
-## Step 4: Generating a ChromHMM Segmentation
-ChromHMM will produce a `model_X.txt` where X is the number of states in your model. Using this file you can generate a segmentation of the reference genome in the multiple sequence alignment, assigning a state to each base. To do this within reasonable time and memory constraints for the original paper, the segmentation was generated using the 200kb chunks we created in step 2 and then pasted together. We also split up the binarized files into separate folders for each chromosome and then ran the ChromHMM MakeSegmentation command on those folders in parallel using
+## Step 4: Generating a ConsHMM Segmentation
+Using the model file produced by ChromHMM you can generate a segmentation of the reference genome in the multiple sequence alignment, assigning a state to each base. To do this within reasonable time and memory constraints you can use the binarized segments generated in step 2 and paste the resulting segmentations together. Create a directory called `Segmentation` and then run
 
-    java ChromHMM.jar MakeSegmentation -b 1 -lowmem model_100.txt binaryFeatures/chr22 segmentationDirectory/chr22
+    java ChromHMM/ChromHMM.jar MakeSegmentation -b 1 -lowmem model_100.txt Binarized_Segments Segmentation
 
 To then paste the segmentations back together use
 
-    python mergeSegmentation.py segmentationDirectory/chr22 segmentationDirectory/chr22/chr22_segmentation.bed 200000 100
+    python mergeSegmentation.py -b Segmentation -o Segmentation/chr22_segmentation.bed -n 200000 -s 100 -c chr22
 
 You can then further merge all the chromosomes together into one segmentation file through some basic Unix commands such as:
     
