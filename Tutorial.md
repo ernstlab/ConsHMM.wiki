@@ -2,20 +2,25 @@
 ConsHMM parses data from Multiple Sequence Alignment (MAF) files into a format suitable for ChromHMM to learn a conservation state model.
 
 ## Step 1: Extracting sequence information from MAF files
-MAF files are somewhat bulky in nature and contain a lot more information than required for the purpose of ConsHMM. `parseMAF.py` takes in a MAF file, and extracts just the sequence information into a csv file. The MAF files must encode an N-way multiple sequence alignment between a reference species s, and N-1 other species.
+MAF files are somewhat bulky in nature and contain a lot more information than required for the purpose of ConsHMM. For each base in a reference genome, ConsHMM only needs to know what are the corresponding bases are for the other species in a multiple sequence alignment. `parseMAF.py` takes in a MAF file, and extracts just the sequence information into a csv file, in which each line corresponds to one base in the reference genome. The MAF files must encode an N-way multiple sequence alignment between a reference species s, and N-1 other species.
 
-To perform this step on the MAF files encoding the 100-way multiple sequence alignment from UCSC, download the `chr*.maf` files from http://hgdownload.soe.ucsc.edu/goldenPath/hg19/multiz100way/maf. To parse any chromosome, replace chr22 in the following command with the chromosome of choice and hg19 with the genome name of the reference speciess in the alignment:
+To perform this step on the MAF files encoding the hg19 100-way Multiz alignment, download the `chr*.maf` files from http://hgdownload.soe.ucsc.edu/goldenPath/hg19/multiz100way/maf. `parseMAF.py` is designed to parse one chromosome at a time. Replace chr22 in the following command with the chromosome of choice and hg19 with the genome name of the reference species in the alignment:
 
-    python parseMAF.py chr22.maf.gz speciesUCSC100way.txt chr22_maf_sequence.csv.gz chr22 hg19 hg19.chrom.sizes
+    python source/parseMAF.py -m chr22.maf.gz -s speciesUCSC100way.txt -o chr22_maf_sequence.csv.gz -c chr22 -cr hg19 -cl hg19.chrom.sizes
 
-The `speciesUCSC100way.txt` is provided in this repository and contains the names of all the species in the 100-way alignment. The hg19 chromosome sizes were downloaded from [here](https://genome.ucsc.edu/goldenpath/help/hg19.chrom.sizes). You will need to provide analogous files for another multiple sequence alignment. The order of the species in the spcies file is not important. Due to the output file being quite large, `parseMAF.py` outputs directly into `.gz` format. Many alignments will be accompanied by a `.nh` file that contains the underlying phylogenetic tree. `extractSpeciesNames.py` can be used to parse one of these files into a list of species using a command such as below:
+The `speciesUCSC100way.txt` is provided in this repository and contains the names of all the species in the 100-way alignment. The hg19 chromosome sizes were downloaded from [here](https://genome.ucsc.edu/goldenpath/help/hg19.chrom.sizes). You will need to provide analogous files for another multiple sequence alignment. The order of the species in the species file is not important. Due to the output file being quite large, `parseMAF.py` outputs directly into `.gz` format. 
 
-    python extractSpeciesNames.py hg19.100way.nh speciesUCSC100way.txt
+### Obtaining a list of species in the alignment
+Many alignments will be accompanied by a `.nh` file that contains the underlying phylogenetic tree. `extractSpeciesNames.py` can be used to parse one of these files into a list of species using a command such as below:
+
+    python source/extractSpeciesNames.py -n hg19.100way.nh -o speciesUCSC100way.txt
 
 However, the formatting and species naming in these .nh files is not well standardized, so you will want to check this output manually and make sure it contains the correct number and names of species.
 
+For the hg19 100-way Multiz alignment you can find the result of this step for all chromosomes at https://ernst.cass.idre.ucla.edu/public/ConsHMM/MAF_just_sequence/hg19_multiz100way/
+
 ## Step 2: Transforming sequence information files to binary files for ChromHMM
-ChromHMM requires files to be in the binary format explained in the [ChromHMM Manual](http://compbio.mit.edu/ChromHMM/ChromHMM_manual.pdf). Because the conservation states are learned at base-wise resolution but genomes are too big, we will sample the genome for training data in the following step. binarizeAlignment.py converts the _maf_sequence.csv.gz files into the required format for ChromHMM and also splits these files up into chunks of a desired size. In the following example we binarize and split chr22 into 200kb chunks.
+ChromHMM requires files to be in the binary format explained in the [ChromHMM Manual](http://compbio.mit.edu/ChromHMM/ChromHMM_manual.pdf). Because the conservation states are learned at base-wise resolution but genomes can be very large, we will divide the reference genome into smaller chunks for the purposes of training the model. `binarizeAlignment.py` converts the files generated by `parseMAF.py` into the required format for ChromHMM and also splits these files up into chunks of a desired size. In the following example we binarize and split chr22 into 200kb chunks.
     
 
     python binarizeAlignment.py chr22_maf_sequence.csv.gz binaryFeatures chr22 200000 hg19.chrom.sizes hg19
