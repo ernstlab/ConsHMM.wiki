@@ -33,14 +33,16 @@ Once you have split up the alignment into binarized segments you can run ChromHM
 
     java -jar ChromHMM/ChromHMM.jar LearnModel -b 1 -nobed -n 150 -d -1 -lowmem -p 12 Binarized_Segments hg19_100states 100 hg19
 
-For the ConsHMM paper this step took approximately a week, and was run with 12 cores (`-p 12`) and 4GB of RAM on each core. For the hg19 Multiz 100-way alignment, the model, transitions and emisisons files obtained after training is available [here](https://ernst.cass.idre.ucla.edu/public/ConsHMM/Models/hg19_multiz100way).
+For the ConsHMM paper this step took approximately a week, and was run with 12 cores (`-p 12`) and 4GB of RAM on each core. For the hg19 Multiz 100-way alignment, the model, transitions and emission files obtained after training are available [here](https://ernst.cass.idre.ucla.edu/public/ConsHMM/Models/hg19_multiz100way) and [here](https://github.com/ernstlab/ConsHMM/tree/master/models/hg19_multiz100way).
+
+Although ChromHMM produces a visualization of the emission parameters, this was not designed for conservation states. To produce a more meaningful visualization see the post processing step detailed [here](https://github.com/ernstlab/ConsHMM/blob/master/postProcessing/analyzeEmissions.md). The corresponding R notebook is included in the `postProcessing` folder of this repository. 
 
 ## Step 4: Generating a ConsHMM Segmentation
 Using the model file produced by ChromHMM you can generate a segmentation of the reference genome in the multiple sequence alignment, assigning a state to each base. To do this within reasonable time and memory constraints you can use the binarized segments generated in step 2 and paste the resulting segmentations together. Create a directory called `Segmentation` and then run
 
     java ChromHMM/ChromHMM.jar MakeSegmentation -b 1 -lowmem model_100.txt Binarized_Segments Segmentation
 
-To then paste the segmentations back together use
+To then paste the resulting segments back together use
 
     python mergeSegmentation.py -b Segmentation -o Segmentation/chr22_segmentation.bed -n 200000 -s 100 -c chr22
 
