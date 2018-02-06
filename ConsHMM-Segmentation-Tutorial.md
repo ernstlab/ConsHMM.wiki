@@ -6,7 +6,7 @@ MAF files are somewhat bulky in nature and contain a lot more information than r
 
 To perform this step on the MAF files encoding the hg19 100-way Multiz alignment, download the `chr*.maf` files from http://hgdownload.soe.ucsc.edu/goldenPath/hg19/multiz100way/maf. `parseMAF.py` is designed to parse one chromosome at a time. Replace chr22 in the following command with the chromosome of choice and hg19 with the genome name of the reference species in the alignment:
 
-    python source/parseMAF.py -m chr22.maf.gz -s speciesUCSC100way.txt -o chr22_maf_sequence.csv.gz -c chr22 -cr hg19 -cl hg19.chrom.sizes
+    python source/parseMAF.py -m chr22.maf.gz -s speciesUCSC100way.txt -o chr22_maf_sequence.csv.gz -c chr22 -r hg19 -cl hg19.chrom.sizes
 
 The `speciesUCSC100way.txt` is provided in this repository and contains the names of all the species in the 100-way alignment. The hg19 chromosome sizes were downloaded from [here](https://genome.ucsc.edu/goldenpath/help/hg19.chrom.sizes). You will need to provide analogous files for another multiple sequence alignment. The order of the species in the species file is not important. Due to the output file being quite large, `parseMAF.py` outputs directly into `.gz` format. 
 
