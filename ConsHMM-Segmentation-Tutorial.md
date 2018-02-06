@@ -8,9 +8,9 @@ To perform this step on the MAF files encoding the hg19 100-way Multiz alignment
 
     python source/parseMAF.py -m chr22.maf.gz -s speciesUCSC100way.txt -o chr22_maf_sequence.csv.gz -c chr22 -r hg19 -cl hg19.chrom.sizes
 
+### Obtaining a list of species in the alignment
 The `speciesUCSC100way.txt` is provided in this repository and contains the names of all the species in the 100-way alignment. You will need to provide analogous files for another multiple sequence alignment. The order of the species in the species file is not important. Due to the output file being quite large, `parseMAF.py` outputs directly into `.gz` format. 
 
-### Obtaining a list of species in the alignment
 Many alignments will be accompanied by a `.nh` file that contains the underlying phylogenetic tree. `extractSpeciesNames.py` can be used to parse one of these files into a list of species using a command such as below:
 
     python source/extractSpeciesNames.py -n hg19.100way.nh -o speciesUCSC100way.txt
