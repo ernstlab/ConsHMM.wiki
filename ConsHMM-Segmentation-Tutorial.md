@@ -29,9 +29,9 @@ If learning a model for the entire genome, you should perform the same operation
 
 
 ## Step 3: Running ChromHMM to learn a conservation state model
-Once you have split up the alignment into binarized segments you can run ChromHMM to train a model. In the example below 1-150 segments are sampled on each iteration of the EM algorithm. To learn a 100 state model from the binarized segments from the previous step, create a directory named `hg19_100states` and then run
+Once you have split up the alignment into binarized segments you can run ChromHMM to train a model. In the example below 1-150 segments are sampled on each iteration of the EM algorithm. To learn a 100 state model from the binarized input from the previous step, create a directory named `hg19_100states` and then run
 
-    java -jar ChromHMM/ChromHMM.jar LearnModel -b 1 -nobed -n 150 -d -1 -lowmem -p 12 Binarized_Segments hg19_100states 100 hg19
+    java -jar ChromHMM/ChromHMM.jar LearnModel -b 1 -nobed -n 150 -d -1 -lowmem -p 12 Binarized_Input hg19_100states 100 hg19
 
 For the ConsHMM paper this step took approximately a week, and was run with 12 cores (`-p 12`) and 4GB of RAM on each core. For the hg19 Multiz 100-way alignment, the model, transitions and emission files obtained after training are available [here](https://ernst.cass.idre.ucla.edu/public/ConsHMM/Models/hg19_multiz100way) and [here](https://github.com/ernstlab/ConsHMM/tree/master/models/hg19_multiz100way).
 
@@ -41,7 +41,7 @@ Although ChromHMM produces a visualization of the emission parameters, this was 
 ## Step 4: Generating a ConsHMM Segmentation
 Using the model file produced by ChromHMM you can generate a segmentation of the reference genome in the multiple sequence alignment, assigning a state to each base. To do this within reasonable time and memory constraints you can do this separately for each chromosome using the binarized segments generated in step 2 and paste the resulting segmentations together. `binarizeAlignment.py` has created files names `chr*_binary_list.txt` that can be given to MakeSegmentation as seen below for chromosome 22. Create a directory called `Segmentation` and then run
 
-    java -jar ChromHMM/ChromHMM.jar MakeSegmentation -b 1 -lowmem -f Binarized_Segments/chr22_binary_list.txt -i chr22 models/hg19_multiz100way/model_100.txt Binarized_Input Segmentation
+    java -jar ChromHMM/ChromHMM.jar MakeSegmentation -b 1 -lowmem -f Binarized_Input/chr22_binary_list.txt -i chr22 models/hg19_multiz100way/model_100.txt Binarized_Input Segmentation
 
 To then paste the resulting segments back together use
 
