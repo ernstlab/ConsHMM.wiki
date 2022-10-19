@@ -17,7 +17,7 @@ python source/parseMAF.py singleChromosome -m chr22.maf.gz -s speciesUCSC100way.
 
 If you have a multiple sequence alignment split up into files by the chromosomes of a different species than you are interested in learning a model for, run `parseMAF.py` in `fullGenome` mode. Due to the output file being quite large, `parseMAF.py` outputs directly into `.gz` format. 
 
-For the hg19 100-way Multiz alignment you can find the result of this step for all chromosomes at https://ernst.cass.idre.ucla.edu/public/ConsHMM/MAF_just_sequence/hg19_multiz100way/
+For the hg19 100-way Multiz alignment you can find the result of this step for all chromosomes at https://public.hoffman2.idre.ucla.edu/ernst/Y7TZG/MAF_just_sequence/hg19_multiz100way/
 
 ### Obtaining a list of species in the alignment
 The `speciesUCSC100way.txt` is provided in this repository and contains the names of all the species in the 100-way alignment. You will need to provide analogous files for another multiple sequence alignment. The order of the species in the species file is not important. Below are a couple options for how to obtain this list without manual curation.
@@ -41,7 +41,7 @@ python source/binarizeAlignment.py reference \
 -o hg19_multiz100way -c chr22 -n 200000 -r hg19 -cl hg19.chrom.sizes
 ```
 
-For the hg19 100-way Multiz alignment you can find the result of this step for all chromosomes at https://ernst.cass.idre.ucla.edu/public/ConsHMM/Binarized_Input/hg19_multiz100way/
+For the hg19 100-way Multiz alignment you can find the result of this step for all chromosomes at https://public.hoffman2.idre.ucla.edu/ernst/Y7TZG/Binarized_Input/
 
 _**Note for extending to genome-wide model**_: If learning a model for the entire genome, you should perform the same operation on all chromosomes with the same segment size and using the same output directory. This can be done in parallel, and you should specify the same output folder for all chromosomes, because the next step requires all segments to be in the same folder to randomly sample from all chromosomes. `binarizeAlignment.py` will also create the folder `Binarized_Input_File_Lists` in your output directory. `Binarized_Input_File_Lists` will contain files keeping track of which files came from which chromosome. These file lists will be useful for parallelizing the segmentation by chromosome, to reduce run time in step 4.
 
@@ -55,7 +55,7 @@ java -jar ChromHMM/ChromHMM.jar LearnModel -b 1 -nobed -n 150 -d -1 -lowmem -p 1
 hg19_multiz100way/Binarized_Input hg19_multiz100way/model_100_states 100 hg19
 ```
 
-For the ConsHMM paper this step took approximately a week, and was run with 12 cores (`-p 12`) and 4GB of RAM on each core. For the hg19 Multiz 100-way alignment, the model, transitions and emission files obtained after training are available both [here](https://ernst.cass.idre.ucla.edu/public/ConsHMM/Models/hg19_multiz100way) and in this repository [here](https://github.com/ernstlab/ConsHMM/tree/master/models/hg19_multiz100way).
+For the ConsHMM paper this step took approximately a week, and was run with 12 cores (`-p 12`) and 4GB of RAM on each core. For the hg19 Multiz 100-way alignment, the model, transitions and emission files obtained after training are available both [here](https://public.hoffman2.idre.ucla.edu/ernst/Y7TZG/Models/hg19_multiz100way/) and in this repository [here](https://github.com/ernstlab/ConsHMM/tree/master/models/hg19_multiz100way).
 
 ### Visualizing the emission parameters of the learned model
 Although ChromHMM produces a visualization of the emission parameters, this was not designed for conservation states. To produce a more meaningful visualization see the post processing step detailed [here](https://github.com/ernstlab/ConsHMM/blob/master/postProcessing/analyzeEmissions.md). The corresponding R notebook and resulting heatmap for the hg19 Multiz 100-way model is included in the `postProcessing` folder of this repository. 
